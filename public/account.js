@@ -1,6 +1,5 @@
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Переключение разделов личного кабинета
     const tabs = document.querySelectorAll('.account-tab[data-tab]');
     const panels = document.querySelectorAll('.account-panel');
 
@@ -20,7 +19,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Данные профиля в демонстрационном режиме
     const profileForm = document.getElementById('profileForm');
 
     if (profileForm) {
@@ -84,7 +82,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Сохранение настроек уведомлений
     const saveSettingsButton = document.getElementById('saveSettings');
 
     if (saveSettingsButton) {
@@ -117,7 +114,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Выход — пока только демонстрационное действие
     const logoutButton = document.getElementById('logoutButton');
 
     if (logoutButton) {
