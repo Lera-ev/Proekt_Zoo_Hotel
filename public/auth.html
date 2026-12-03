@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход и регистрация — Zoo Hotel</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .auth-section {
+            padding: 65px 20px 85px;
+            min-height: 650px;
+            background: #f7f2e9;
+        }
+
+        .auth-container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 38px;
+            background: #fffdf8;
+            border: 1px solid #e8dfd1;
+            border-radius: 24px;
+            box-shadow: 0 15px 45px rgba(48, 37, 31, .08);
+        }
+
+        .auth-heading {
+            text-align: center;
+            margin-bottom: 27px;
+        }
+
+        .auth-heading .auth-icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .auth-heading h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #49382d;
+        }
+
+        .auth-heading p {
+            color: #897b6e;
+            font-size: 14px;
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            padding: 5px;
+            margin-bottom: 25px;
+            background: #f1eadd;
+            border-radius: 12px;
+        }
+
+        .auth-tab {
+            padding: 12px;
+            border: none;
+            border-radius: 9px;
+            background: transparent;
+            color: #76675a;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .auth-tab.active {
+            background: #fffdf8;
+            color: #49382d;
+            box-shadow: 0 2px 8px rgba(0,0,0,.06);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .auth-field {
+            margin-bottom: 17px;
+        }
+
+        .auth-field label {
+            display: block;
+            margin-bottom: 7px;
+            color: #55463b;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .auth-field input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #dfd4c5;
+            border-radius: 10px;
+            background: #fffefa;
+            color: #49382d;
+            font: inherit;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .auth-field input:focus {
+            border-color: #b69a70;
+            box-shadow: 0 0 0 3px rgba(182,154,112,.13);
+        }
+
+        .auth-submit {
+            width: 100%;
+            padding: 15px;
+            margin-top: 7px;
+            border: none;
+            border-radius: 10px;
+            background: #49382d;
+            color: #fffdf8;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .auth-submit:hover {
+            background: #6a5140;
+        }
+
+        .auth-submit:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .auth-message {
+            display: none;
+            margin-top: 17px;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .auth-message.success {
+            display: block;
+            background: #edf4e9;
+            color: #45633b;
+        }
+
+        .auth-message.error {
+            display: block;
+            background: #f9e9e5;
+            color: #9a4034;
+        }
+
+        .auth-back {
+            display: block;
+            margin-top: 22px;
+            text-align: center;
+            color: #88745e;
+            font-size: 13px;
+        }
+
+        .auth-back a {
+            color: #49382d;
+            font-weight: 600;
+        }
+
+        @media(max-width: 520px) {
+            .auth-container {
+                padding: 25px 20px;
+            }
+
+            .auth-heading h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topline">
+        <div class="shell">
+            <span>ЗАБОТА О ПИТОМЦАХ 24/7</span>
+            <span>Пространство, где хвостики чувствуют себя как дома</span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-mark">✦</span>
+                <span>
+                    <span class="brand-name">Zoo Hotel</span>
+                    <span class="brand-sub">pet care & comfort</span>
+                </span>
+            </a>
+
+            <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+
+            <nav class="main-nav">
+                <a href="index.html">Главная</a>
+                <a href="rooms.html">Номера</a>
+                <a href="services.html">Услуги</a>
+                <a href="gallery.html">Галерея</a>
+                <a href="about.html">О нас</a>
+                <a href="contacts.html">Контакты</a>
+                <a href="account.html">Личный кабинет</a>
+            </nav>
+
+            <div class="header-actions">
+                <a class="btn" href="booking.html">Забронировать</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="auth-section">
+            <div class="auth-container">
+
+                <div class="auth-heading">
+                    <div class="auth-icon">🐾</div>
+                    <h1 id="authTitle">Добро пожаловать!</h1>
+                    <p id="authSubtitle">Войдите в свой аккаунт Zoo Hotel</p>
+                </div>
+
+                <div class="auth-tabs">
+                    <button class="auth-tab active" type="button" data-tab="login">
+                        Вход
+                    </button>
+                    <button class="auth-tab" type="button" data-tab="register">
+                        Регистрация
+                    </button>
+                </div>
+
+                <form class="auth-form active" id="loginForm">
+                    <div class="auth-field">
+                        <label for="loginEmail">Электронная почта</label>
+                        <input
+                            type="email"
+                            id="loginEmail"
+                            placeholder="example@mail.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="loginPassword">Пароль</label>
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Введите пароль"
+                            autocomplete="current-password"
+                            required
+                            minlength="6"
+                        >
+                    </div>
+
+                    <button class="auth-submit" type="submit">
+                        Войти в аккаунт
+                    </button>
+                </form>
+
+                <form class="auth-form" id="registerForm">
+                    <div class="auth-field">
+                        <label for="registerName">Имя и фамилия</label>
+                        <input
+                            type="text"
+                            id="registerName"
+                            placeholder="Например, Анна Иванова"
+                            autocomplete="name"
+                            required
+                            minlength="2"
+                            maxlength="80"
+                        >
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="registerEmail">Электронная почта</label>
+                        <input
+                            type="email"
+                            id="registerEmail"
+                            placeholder="example@mail.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="registerPhone">Номер телефона</label>
+                        <input
+                            type="tel"
+                            id="registerPhone"
+                            placeholder="+7 999 123-45-67"
+                            autocomplete="tel"
+                            inputmode="tel"
+                            minlength="7"
+                            maxlength="20"
+                            required
+                        >
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="registerPassword">Пароль</label>
+                        <input
+                            type="password"
+                            id="registerPassword"
+                            placeholder="Минимум 6 символов"
+                            autocomplete="new-password"
+                            required
+                            minlength="6"
+                        >
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="registerPasswordRepeat">Повторите пароль</label>
+                        <input
+                            type="password"
+                            id="registerPasswordRepeat"
+                            placeholder="Введите пароль ещё раз"
+                            autocomplete="new-password"
+                            required
+                            minlength="6"
+                        >
+                    </div>
+
+                    <button class="auth-submit" type="submit">
+                        Создать аккаунт
+                    </button>
+                </form>
+
+                <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
+
+                <div class="auth-back">
+                    <a href="index.html">← Вернуться на главную</a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="shell">
+            <div class="footer-bottom">
+                <span>© <span data-year></span> Zoo Hotel. Все права защищены.</span>
+                <span>С любовью к каждому хвостику</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="nav.js"></script>
+    <script src="auth.js"></script>
+
+</body>
+</html>

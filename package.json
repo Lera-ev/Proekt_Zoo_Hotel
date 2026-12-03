@@ -1,0 +1,14 @@
+{
+  "name": "zoo-hotel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zoo Hotel website",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "dotenv": "^18.0.6",
+    "express": "^5.2.1"
+  }
+}
